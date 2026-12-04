@@ -1,5 +1,29 @@
 
-/* ANIMASI KABEL LISTRIK */
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV - Muhammad Fathir Rakha Yadhitya</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #dceeff, #edf4fc);
+    color: #263247;
+    padding: 35px 15px;
+    overflow-x: hidden;
+}
+
+/* =================================
+   ANIMASI KABEL LISTRIK
+================================= */
 
 .electric-cable {
     position: fixed;
@@ -7,9 +31,9 @@
     left: 0;
     width: 100%;
     height: 7px;
-    z-index: 999;
     background: #142b49;
-    box-shadow: 0 2px 8px #0003;
+    z-index: 9999;
+    box-shadow: 0 2px 10px #0004;
 }
 
 .electric-cable::before {
@@ -27,41 +51,39 @@
         #00eaff,
         transparent
     );
-    box-shadow: 0 0 10px #00eaff,
-                0 0 20px #00eaff;
+    box-shadow: 0 0 12px #00eaff,
+                0 0 25px #00eaff;
     animation: electricity 2s linear infinite;
 }
 
 @keyframes electricity {
-    0% {
-        left: -30%;
-    }
-    100% {
-        left: 100%;
-    }
+    0% { left: -30%; }
+    100% { left: 100%; }
 }
 
 /* Percikan listrik */
+
 .spark {
     position: fixed;
     top: 0;
+    left: -10px;
     width: 5px;
     height: 5px;
     border-radius: 50%;
     background: #00eaff;
-    box-shadow: 0 0 8px #00eaff,
-                0 0 18px #00eaff;
-    z-index: 1000;
+    box-shadow: 0 0 10px #00eaff,
+                0 0 20px #00eaff;
+    z-index: 10000;
     pointer-events: none;
-    animation: sparkMove 2s linear infinite;
-}
-
-.spark:nth-child(2) {
-    animation-delay: .7s;
+    animation: sparkMove 2.5s linear infinite;
 }
 
 .spark:nth-child(3) {
-    animation-delay: 1.4s;
+    animation-delay: .8s;
+}
+
+.spark:nth-child(4) {
+    animation-delay: 1.6s;
 }
 
 @keyframes sparkMove {
@@ -78,10 +100,13 @@
     }
 }
 
-/* Garis kabel dekorasi */
+/* Garis neon */
+
 .electric-line {
-    height: 3px;
     width: 100%;
+    height: 3px;
+    margin: 15px 0;
+    border-radius: 10px;
     background: linear-gradient(
         90deg,
         #142b49,
@@ -93,11 +118,470 @@
     background-size: 200% 100%;
     animation: cableFlow 2s linear infinite;
     box-shadow: 0 0 8px #00d9ff;
-    border-radius: 10px;
-    margin: 15px 0;
 }
 
 @keyframes cableFlow {
     from { background-position: 200% 0; }
     to { background-position: -200% 0; }
 }
+
+/* =================================
+   CONTAINER CV
+================================= */
+
+.cv {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    min-height: 1000px;
+    box-shadow: 0 10px 35px #0002;
+    border-radius: 12px;
+    overflow: hidden;
+    animation: muncul 1.2s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   SIDEBAR
+================================= */
+
+.sidebar {
+    background: linear-gradient(
+        160deg,
+        #102641,
+        #1c426b,
+        #142b49
+    );
+    color: white;
+    padding: 35px 25px;
+}
+
+.profile {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.profile img {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #00cfff;
+    margin-bottom: 18px;
+    box-shadow: 0 0 15px #00cfff;
+    animation: melayang 3s infinite ease-in-out;
+}
+
+@keyframes melayang {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.profile h1 {
+    font-size: 21px;
+    line-height: 1.5;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 2px #fff;
+    }
+    to {
+        text-shadow: 0 0 12px #00cfff;
+    }
+}
+
+.profile p {
+    color: #65d5ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+/* Kontak */
+
+.sidebar h2 {
+    font-size: 15px;
+    color: #65d5ff;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 2px solid #47749e;
+    padding-bottom: 10px;
+    margin: 28px 0 16px;
+}
+
+.contact p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.contact strong {
+    display: block;
+    color: #9dcfff;
+    margin-bottom: 3px;
+}
+
+/* Soft Skills */
+
+.soft-skills li {
+    list-style: none;
+    font-size: 13px;
+    margin-bottom: 13px;
+    padding-left: 18px;
+    position: relative;
+}
+
+.soft-skills li::before {
+    content: "⚡";
+    position: absolute;
+    left: 0;
+    font-size: 11px;
+}
+
+/* =================================
+   KONTEN UTAMA
+================================= */
+
+.content {
+    padding: 45px 35px;
+}
+
+.section {
+    margin-bottom: 35px;
+}
+
+.section h2 {
+    font-size: 19px;
+    color: #142b49;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #2996e8;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.section p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #596579;
+    text-align: justify;
+}
+
+/* Pendidikan */
+
+.education {
+    border-left: 3px solid #2996e8;
+    padding-left: 18px;
+}
+
+.education h3 {
+    font-size: 17px;
+    color: #142b49;
+    margin-bottom: 7px;
+}
+
+.education span {
+    color: #2996e8;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.education p {
+    margin-top: 8px;
+}
+
+/* Hard Skills */
+
+.skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.skill {
+    background: #f0f6fc;
+    border-left: 4px solid #2996e8;
+    padding: 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #263c58;
+    transition: .3s ease;
+}
+
+.skill:hover {
+    transform: translateY(-6px) scale(1.03);
+    background: #d9edff;
+    box-shadow: 0 5px 15px #00aaff33;
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 60px;
+    font-size: 11px;
+    color: #8793a3;
+    text-align: center;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 650px) {
+    body {
+        padding: 12px;
+    }
+
+    .cv {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        padding: 30px 23px;
+    }
+
+    .sidebar {
+        padding: 30px;
+    }
+
+    .skills {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =================================
+   CETAK PDF
+================================= */
+
+@media print {
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .cv {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .electric-cable,
+    .spark {
+        display: none;
+    }
+
+    .skill:hover {
+        transform: none;
+    }
+
+    .profile img {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- KABEL LISTRIK -->
+<div class="electric-cable"></div>
+<div class="spark"></div>
+<div class="spark"></div>
+<div class="spark"></div>
+
+<!-- CONTAINER CV -->
+<div class="cv">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="profile">
+
+            <!-- GANTI DENGAN FOTO PROFIL -->
+            <img src="foto-profil.jpg"
+                 alt="Foto Profil Muhammad Fathir Rakha Yadhitya">
+
+            <h1>Muhammad Fathir Rakha Yadhitya</h1>
+
+            <p>STUDENT | TKJ</p>
+
+        </div>
+
+        <div class="contact">
+
+            <h2>Kontak</h2>
+
+            <p>
+                <strong>Email</strong>
+                rakhafathir39@gmail.com
+            </p>
+
+            <p>
+                <strong>Telepon</strong>
+                +6285697135788
+            </p>
+
+            <p>
+                <strong>Sekolah</strong>
+                SMK BM3
+            </p>
+
+        </div>
+
+        <div class="soft-skills">
+
+            <h2>Soft Skills</h2>
+
+            <ul>
+                <li>Komunikasi yang Baik</li>
+                <li>Kerja Sama Tim</li>
+                <li>Problem Solving</li>
+                <li>Manajemen Waktu</li>
+                <li>Berpikir Kritis</li>
+                <li>Disiplin dan Tanggung Jawab</li>
+                <li>Mudah Beradaptasi</li>
+            </ul>
+
+        </div>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="content">
+
+        <section class="section">
+
+            <h2>Profil Diri</h2>
+
+            <p>
+                Saya merupakan siswa SMK BM3 yang memiliki
+                ketertarikan dalam bidang Teknik Komputer dan
+                Jaringan (TKJ). Memiliki pengetahuan dasar
+                mengenai konfigurasi jaringan, perangkat keras
+                komputer, instalasi jaringan, serta pengelolaan
+                perangkat MikroTik. Saya memiliki semangat
+                belajar yang tinggi, mampu bekerja sama dalam
+                tim, dan tertarik untuk mengembangkan kemampuan
+                di bidang teknologi informasi.
+            </p>
+
+            <div class="electric-line"></div>
+
+        </section>
+
+        <section class="section">
+
+            <h2>Pendidikan</h2>
+
+            <div class="education">
+
+                <h3>SMK BM3</h3>
+
+                <span>2025 – Sekarang</span>
+
+                <p>
+                    Menempuh pendidikan Sekolah Menengah
+                    Kejuruan dengan pembelajaran di bidang
+                    teknologi komputer dan jaringan.
+                </p>
+
+            </div>
+
+            <div class="electric-line"></div>
+
+        </section>
+
+        <section class="section">
+
+            <h2>Hard Skills</h2>
+
+            <div class="skills">
+
+                <div class="skill">
+                    ⚡ Konfigurasi MikroTik
+                </div>
+
+                <div class="skill">
+                    ⚡ Hardware Komputer
+                </div>
+
+                <div class="skill">
+                    ⚡ Crimping Kabel
+                </div>
+
+                <div class="skill">
+                    ⚡ Routing
+                </div>
+
+                <div class="skill">
+                    ⚡ Konfigurasi Wi-Fi
+                </div>
+
+                <div class="skill">
+                    ⚡ Dasar Jaringan Komputer
+                </div>
+
+                <div class="skill">
+                    ⚡ Instalasi Jaringan
+                </div>
+
+            </div>
+
+            <div class="electric-line"></div>
+
+        </section>
+
+        <section class="section">
+
+            <h2>Tujuan Karier</h2>
+
+            <p>
+                Berkeinginan untuk terus mengembangkan
+                keterampilan dan pengetahuan dalam bidang
+                teknologi informasi, khususnya jaringan
+                komputer. Siap mempelajari hal baru,
+                menghadapi tantangan, serta memperoleh
+                pengalaman untuk mempersiapkan diri
+                memasuki dunia kerja.
+            </p>
+
+        </section>
+
+        <div class="footer">
+            © 2026 Muhammad Fathir Rakha Yadhitya
+            | CURRICULUM VITAE
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
