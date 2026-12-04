@@ -1,0 +1,103 @@
+
+/* ANIMASI KABEL LISTRIK */
+
+.electric-cable {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 7px;
+    z-index: 999;
+    background: #142b49;
+    box-shadow: 0 2px 8px #0003;
+}
+
+.electric-cable::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -30%;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00eaff,
+        #ffffff,
+        #00eaff,
+        transparent
+    );
+    box-shadow: 0 0 10px #00eaff,
+                0 0 20px #00eaff;
+    animation: electricity 2s linear infinite;
+}
+
+@keyframes electricity {
+    0% {
+        left: -30%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Percikan listrik */
+.spark {
+    position: fixed;
+    top: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #00eaff;
+    box-shadow: 0 0 8px #00eaff,
+                0 0 18px #00eaff;
+    z-index: 1000;
+    pointer-events: none;
+    animation: sparkMove 2s linear infinite;
+}
+
+.spark:nth-child(2) {
+    animation-delay: .7s;
+}
+
+.spark:nth-child(3) {
+    animation-delay: 1.4s;
+}
+
+@keyframes sparkMove {
+    0% {
+        left: -10px;
+        opacity: 0;
+    }
+    20%, 80% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+/* Garis kabel dekorasi */
+.electric-line {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(
+        90deg,
+        #142b49,
+        #00eaff,
+        #ffffff,
+        #00eaff,
+        #142b49
+    );
+    background-size: 200% 100%;
+    animation: cableFlow 2s linear infinite;
+    box-shadow: 0 0 8px #00d9ff;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+@keyframes cableFlow {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
